@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NarrowGate | AgentFA：高精度 AI 金融匹配平台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#030816",
+                        "surface-container": "#0a1228",
+                        "surface-container-high": "#111b33",
+                        "primary": "#38debb",
+                        "on-primary": "#00382d",
+                        "secondary": "#94a3b8",
+                        "background": "#030816",
+                        "on-background": "#f8fafc",
+                        "on-surface": "#e2e8f0",
+                        "on-surface-variant": "#94a3b8",
+                        "outline": "#1e293b",
+                        "accent": "#41e4c0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Noto Sans SC", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .glass-panel {
+            background: rgba(10, 18, 40, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 222, 187, 0.1);
+        }
+        .fin-grid {
+            background-image: linear-gradient(rgba(56, 222, 187, 0.03) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(56, 222, 187, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .text-glow { text-shadow: 0 0 20px rgba(56, 222, 187, 0.3); }
+        .border-sharp { border: 1px solid rgba(148, 163, 184, 0.1); }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(56, 222, 187, 0.2), transparent);
+            position: absolute;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans selection:bg-primary/30">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-md border-b border-outline">
+<div class="flex items-center gap-xl">
+<span class="font-bold text-xl tracking-tighter text-on-surface flex items-center gap-xs">
+<span class="w-6 h-6 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-surface text-sm">filter_list</span>
+</span>
+                NarrowGate
+            </span>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-primary font-medium text-sm border-b border-primary pb-1" href="#">平台架构</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">DNA 引擎</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">智能匹配</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">全球网络</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden md:block px-md py-1.5 rounded border border-primary/30 text-primary text-xs font-mono hover:bg-primary/5 transition-all">ROLE: FOUNDER</button>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary text-xl">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary text-xl">account_circle</span>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden fin-grid">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-surface via-transparent to-surface"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-30">
+<img class="w-full h-full object-cover mix-blend-screen" data-alt="Technical visualization of a neural network with glowing cyan lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIY6WPqh9TQIlkhyZwcnaxQeNB1NvF748PyhXhXxcWi6Z2FT7xqXmETSN7y4RJqyScVUAxDaQccMR0pF45-bhxMSskvv14lkPA87Vu6Kn-rp_azbjlaZiwb9R36MfLQR0MMkOATwIwzq6Zv0FgMXu8GUYnxhQokpuxMH_E_aeYvMOCNvLikLvHxTTtt4_YlAJ1T5ExjzmgMq0lin2gSHUIqWV0T3ccPXLbMen285xRIYjbg6ialN6VOUKjgnIrURfcXlcK-e32JOA"/>
+</div>
+</div>
+<div class="relative z-10 max-w-5xl text-center px-margin-mobile">
+<div class="inline-flex items-center gap-sm px-4 py-1.5 rounded bg-primary/10 border border-primary/20 mb-lg">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-mono text-[10px] text-primary tracking-[0.2em] uppercase">AgentFA DNA Engine v2.0 Active</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-md leading-tight text-glow">
+                    真正理解您的 AI 投行助手
+                </h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-3xl mx-auto mb-xl leading-relaxed">
+                    用 AI Agent 取代过时的商业计划书。我们的 DNA 引擎将项目的核心灵魂映射至投资人的精确向量需求。追求高精准匹配，而非盲目海投。
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-md">
+<button class="w-full md:w-auto px-8 py-3 bg-primary text-on-primary font-bold text-sm tracking-widest hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        开启 DNA 对话 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="w-full md:w-auto px-8 py-3 border border-primary text-primary font-bold text-sm tracking-widest hover:bg-primary/5 transition-all">
+                        设置投资向量
+                    </button>
+</div>
+</div>
+</section>
+<!-- Philosophy: The Narrow Gate -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container/30">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="space-y-md">
+<div class="flex items-center gap-md text-primary font-mono text-xs tracking-widest mb-xs">
+<span class="w-8 h-[1px] bg-primary"></span> 核心哲学
+                    </div>
+<h2 class="text-3xl md:text-4xl font-bold text-white">窄门理论 (NarrowGate)</h2>
+<p class="text-on-surface-variant text-base leading-relaxed">
+                        在噪音充斥的世界，我们选择精准。传统融资迫使创业者成为演说家而非建设者。我们坚信资本应流向最专业的人，而非最会讲故事的人。
+                    </p>
+<div class="grid grid-cols-1 gap-md pt-lg">
+<div class="flex items-start gap-md group">
+<div class="w-8 h-8 rounded-sm bg-surface-container border border-primary/20 flex items-center justify-center text-primary group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-lg">psychology</span>
+</div>
+<p class="text-on-surface-variant text-sm">告别 BP 焦虑。与我们的 Agent 深入交流 2 小时，捕捉 PDF 无法承载的项目灵魂。</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="w-8 h-8 rounded-sm bg-surface-container border border-primary/20 flex items-center justify-center text-primary group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-lg">target</span>
+</div>
+<p class="text-on-surface-variant text-sm">停止寻找“最多的”钱。通过高维向量匹配，寻找“最正确的”钱。</p>
+</div>
+</div>
+</div>
+<div class="glass-panel p-lg border-sharp relative overflow-hidden">
+<div class="scanline"></div>
+<div class="flex justify-between items-end mb-xl border-b border-outline pb-md">
+<div class="space-y-xs">
+<p class="font-mono text-[10px] text-on-surface-variant uppercase">Matching Precision</p>
+<h3 class="text-2xl font-bold text-white">98.4% 匹配精度</h3>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md bg-surface-container/50 border-sharp">
+<p class="font-mono text-[10px] text-on-surface-variant mb-base">传统模式</p>
+<div class="flex items-baseline gap-xs">
+<span class="text-2xl font-bold text-slate-500">100:1</span>
+</div>
+<p class="text-[9px] text-slate-600 mt-xs">噪信比 (Noise-to-Signal)</p>
+</div>
+<div class="p-md bg-primary/5 border border-primary/20">
+<p class="font-mono text-[10px] text-primary mb-base">NARROWGATE</p>
+<div class="flex items-baseline gap-xs text-primary">
+<span class="text-2xl font-bold">3:1</span>
+</div>
+<p class="text-[9px] text-primary/60 mt-xs">成功转化率 (Conversion)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Engine: 1-Hour Collective Roadshow -->
+<section class="py-xl bg-surface border-y border-outline px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-xl">
+<p class="font-mono text-xs text-primary tracking-widest mb-sm">THE QUANT ENGINE</p>
+<h2 class="text-3xl font-bold text-white">1 小时“集体路演”</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-xl items-center">
+<div class="md:col-span-7">
+<div class="relative bg-surface-container p-lg border-sharp aspect-[16/9] flex flex-col justify-center overflow-hidden">
+<!-- Background Data Grid Simulation -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="w-full h-full fin-grid"></div>
+</div>
+<!-- Meeting Interface Simulation -->
+<div class="relative z-10 flex flex-col gap-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary/20 border border-primary/40 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<div class="flex-1 h-[2px] bg-gradient-to-r from-primary/40 to-transparent"></div>
+<div class="text-right">
+<p class="font-mono text-[10px] text-primary">FOUNDER_AGENT_ID: 772X</p>
+<p class="text-xs text-on-surface-variant">DNA Vector Transmitting...</p>
+</div>
+</div>
+<div class="flex justify-center py-md">
+<div class="px-6 py-2 border border-primary/50 bg-primary/5 text-primary font-mono text-xs">
+                                        MATCHING SIMULATION: 0.942
+                                    </div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-left">
+<p class="font-mono text-[10px] text-primary">INVESTOR_AGENT_ID: 991K</p>
+<p class="text-xs text-on-surface-variant">Seeking Portfolio Alignment...</p>
+</div>
+<div class="flex-1 h-[2px] bg-gradient-to-l from-primary/40 to-transparent"></div>
+<div class="w-10 h-10 bg-primary/20 border border-primary/40 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 space-y-lg">
+<h3 class="text-2xl font-bold text-white">可扩展的资本智能</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                            每一小时，数以百万计的项目方 Agent 与投资人 Agent 在我们的高密度匹配架构中相遇。通过向量计算，打破人类社交的物理时限。
+                        </p>
+<div class="space-y-md">
+<div class="flex gap-md border-l-2 border-primary/30 pl-md">
+<span class="font-mono text-primary text-xs">01</span>
+<div>
+<p class="text-sm font-bold text-on-surface">向量提取</p>
+<p class="text-xs text-on-surface-variant">从深度对话中提取 1024 维特征向量</p>
+</div>
+</div>
+<div class="flex gap-md border-l-2 border-primary/30 pl-md">
+<span class="font-mono text-primary text-xs">02</span>
+<div>
+<p class="text-sm font-bold text-on-surface">大规模相似度计算</p>
+<p class="text-xs text-on-surface-variant">全网节点毫秒级匹配，跨行业交叉比对</p>
+</div>
+</div>
+<div class="flex gap-md border-l-2 border-primary/30 pl-md">
+<span class="font-mono text-primary text-xs">03</span>
+<div>
+<p class="text-sm font-bold text-on-surface">自动化路演模拟</p>
+<p class="text-xs text-on-surface-variant">Agent 之间进行 10,000 次模拟博弈</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits Bento Grid -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container/10">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Founder Card -->
+<div class="md:col-span-2 glass-panel p-lg flex flex-col justify-between border-sharp hover:border-primary/30 transition-all group">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-md">account_balance</span>
+<h3 class="text-2xl font-bold text-white mb-sm">面向项目方：停止无意义的演示</h3>
+<p class="text-on-surface-variant max-w-xl leading-relaxed">
+                                PPT 时代已经结束。NarrowGate 通过深度对话理解您的核心技术、团队韧性及市场愿景。小微企业不再需要配备昂贵的财务顾问。
+                            </p>
+</div>
+<div class="mt-xl flex flex-wrap gap-sm">
+<span class="px-3 py-1 bg-surface border border-outline text-primary font-mono text-[10px]">DE-PPT</span>
+<span class="px-3 py-1 bg-surface border border-outline text-primary font-mono text-[10px]">ASYNC_MATCH</span>
+<span class="px-3 py-1 bg-surface border border-outline text-primary font-mono text-[10px]">DNA_ENCODING</span>
+</div>
+</div>
+<!-- Investor Card -->
+<div class="bg-surface-container p-lg border-sharp hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">visibility</span>
+<h3 class="text-xl font-bold text-white mb-sm">面向投资人</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                            发掘传统 FA 无法覆盖的“隐形冠军”。我们的 Agent 可对半导体、生物科技等硬科技领域进行深度的技术穿透。
+                        </p>
+</div>
+<!-- Match Card -->
+<div class="bg-surface-container p-lg border-sharp hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">rule</span>
+<h3 class="text-xl font-bold text-white mb-sm">向量对齐</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                            不仅是找钱，更是找“志同道合”的钱——对齐退出周期、风险偏好及战略资源。
+                        </p>
+</div>
+<!-- Market Card -->
+<div class="md:col-span-2 glass-panel p-lg flex flex-col md:flex-row gap-lg items-center border-sharp">
+<div class="w-full md:w-1/2 h-48 bg-black overflow-hidden relative border-sharp">
+<img class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="Data dashboard visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9sXnNhKkrW6oihzHluWTrnVfBpu4ZXHQrUrce8ts0-JU82bD44DUH4Dg_WQM6FVmYOqYUpyP9szd5NUEGedXD9jScsG94X73zge582yp463AD6cICJZLysq9EyMyOlF8Vp06J4dVHlT45JYs7dVAy0fWcawZW5AySP7B_lP6WYQKCmc0K1GxdSR2WXqCmj0_Y_Js1deM6-Fol8xfiqAvG4tqtVTNkATzgqtF_Tbmeq7rnE89gujr-cBLb0KofG8VEGms3cUYxELo"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-surface-container"></div>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-white mb-sm">市场穿透力</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                传统 FA 的渗透率正在下降，市场呈现碎片化。NarrowGate 利用 AI 覆盖人类网络无法触及的“长尾”优质项目。
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop text-center bg-surface">
+<div class="max-w-4xl mx-auto">
+<p class="font-mono text-xs text-primary tracking-widest mb-sm">COMMERCIAL MODEL</p>
+<h2 class="text-4xl font-bold text-white mb-md">¥50 见面费</h2>
+<p class="text-on-surface-variant mb-xl max-w-2xl mx-auto">
+                    我们取消了早期阶段不透明的成功佣金。我们追求的是规模与信任。仅当双方 Agent 确认高可信度匹配并正式约见时，才产生费用。
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg text-left">
+<div class="p-lg bg-surface-container border-sharp relative overflow-hidden group hover:border-primary/20 transition-all">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">person_search</span>
+</div>
+<p class="font-mono text-primary text-xs mb-md">FOUNDERS / 项目方</p>
+<ul class="space-y-md">
+<li class="flex items-center gap-sm text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                免费 DNA 建模对话
+                            </li>
+<li class="flex items-center gap-sm text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                免费 AI 融资物料生成
+                            </li>
+<li class="flex items-center gap-sm text-white text-sm font-bold">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                ¥50 每次确认约见
+                            </li>
+</ul>
+</div>
+<div class="p-lg bg-surface-container border-sharp relative overflow-hidden group hover:border-primary/20 transition-all">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">monitoring</span>
+</div>
+<p class="font-mono text-primary text-xs mb-md">INVESTORS / 投资人</p>
+<ul class="space-y-md">
+<li class="flex items-center gap-sm text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                精度向量看板 (Vector Dashboard)
+                            </li>
+<li class="flex items-center gap-sm text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                每日“隐形冠军”精选订阅
+                            </li>
+<li class="flex items-center gap-sm text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check</span>
+                                定制化深度研究模型
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto glass-panel p-xl text-center relative overflow-hidden border-sharp">
+<div class="absolute inset-0 opacity-5 pointer-events-none fin-grid"></div>
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-lg relative z-10">加入资本匹配的底层架构</h2>
+<p class="text-on-surface-variant text-lg max-w-3xl mx-auto mb-xl relative z-10 leading-relaxed">
+                    窄门已开。使用全球最智能的 AI 投行助手，开启从项目到资本的精准进化之旅。
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-md relative z-10">
+<button class="w-full md:w-auto px-10 py-4 bg-primary text-on-primary font-bold text-sm tracking-widest hover:shadow-[0_0_30px_rgba(56,222,187,0.4)] transition-all">
+                        部署项目方 Agent
+                    </button>
+<button class="w-full md:w-auto px-10 py-4 border border-primary text-primary font-bold text-sm tracking-widest hover:bg-primary/5 transition-all">
+                        部署投资人 Agent
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop border-t border-outline bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-xl">
+<div class="space-y-md">
+<div class="flex items-center gap-xs font-bold text-xl tracking-tighter text-white">
+<span class="w-6 h-6 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-surface text-sm">filter_list</span>
+</span>
+                    NarrowGate
+                </div>
+<p class="text-on-surface-variant text-xs font-mono">© 2024 NARROWGATE. PRECISION AI FINANCING.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-xl">
+<div class="space-y-sm">
+<p class="text-white text-xs font-bold uppercase tracking-widest mb-md">平台</p>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">安全协议</a>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">DNA 模型</a>
+</div>
+<div class="space-y-sm">
+<p class="text-white text-xs font-bold uppercase tracking-widest mb-md">合作</p>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">开发者接口</a>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">节点计划</a>
+</div>
+<div class="space-y-sm">
+<p class="text-white text-xs font-bold uppercase tracking-widest mb-md">公司</p>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">关于我们</a>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">投资者关系</a>
+</div>
+<div class="space-y-sm">
+<p class="text-white text-xs font-bold uppercase tracking-widest mb-md">法律</p>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">隐私权政策</a>
+<a class="block text-on-surface-variant hover:text-primary text-xs transition-colors" href="#">使用条款</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
